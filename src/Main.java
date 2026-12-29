@@ -6,6 +6,24 @@ public class Main {
         System.out.println("Owner:" + account1.getOwner());
         System.out.println("Account number:" + account1.getAccountNumber());
         System.out.println("Blocked:" + account1.isBlocked());
+        account1.deposit(5000);
+        account1.deposit(2000);
+        account1.deposit(-5000);
+        account1.deposit(0);
+        System.out.println("Balance: " + account1.getBalance());
+        BankAccount account2 = new BankAccount ("Oleg","00000000000000000002");
+        account2.deposit(10000);
+        System.out.println("Balance 2:" + account2.getBalance());
+        account2.withdraw(3000);
+        System.out.println("Balance 2:" + account2.getBalance());
+        account2.withdraw(8000);
+        System.out.println("Balance 2:" + account2.getBalance());
+        account2.withdraw(-500);
+        System.out.println("Balance 2:" + account2.getBalance());
+        account2.withdraw(0);
+        System.out.println("Balance 2:" + account2.getBalance());
+        account2.withdraw(7000);
+        System.out.println("Balance 2:" + account2.getBalance());
     }
 }
 
@@ -32,5 +50,26 @@ class BankAccount {
     }
     public boolean isBlocked(){
         return blocked;
+    }
+
+    public void deposit(int amount){
+        if (amount > 0) {
+            balance += amount;
+        }
+        else {
+            System.out.println("Операция недоступна");
+        }
+
+    }
+    public void withdraw(int withdrawalAmount){
+        if (withdrawalAmount > 0 && withdrawalAmount <= balance) {
+            balance -= withdrawalAmount;
+        }
+        else if (withdrawalAmount <= 0) {
+            System.out.println("Некорректная сумма");
+        }
+        else  {
+            System.out.println("Недостаточно средств на балансе");
+        }
     }
 }
